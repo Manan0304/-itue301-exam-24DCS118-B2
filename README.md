@@ -81,3 +81,4 @@ The global error handler maps Mongoose `ValidationError` to HTTP 400 with a mess
 ## Scaling analysis
 
 Running node-cache inside three backend instances makes the cache instance-local: one instance may return stale data until its independent TTL expires. It must be replaced with a shared Redis cache whose shared key is invalidated after hub changes. The in-process EventEmitter also only schedules work on the instance that emitted it and loses events on restart or process failure. Notification work should therefore use a durable queue such as Redis/BullMQ or RabbitMQ for stateless instances. Stateless services should keep authentication in JWTs and move shared state to MongoDB, Redis and a message broker.
+"# -itue301-exam-24DCS118-B2" 
